@@ -15,7 +15,7 @@ impl Config {
         let database_url =
             env::var("DATABASE_URL").expect("DATABASE_URL must be set in .env or environment");
         let server_addr =
-            env::var("SERVER_ADDR").unwrap_or_else(|_| "127.0.0.1:8080".to_string());
+            env::var("SERVER_ADDR").unwrap_or_else(|_| "0.0.0.0:8080".to_string());
         let rust_log = env::var("RUST_LOG").unwrap_or_else(|_| "info".to_string());
 
         Self {

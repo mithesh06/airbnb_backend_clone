@@ -4,6 +4,10 @@ use crate::handlers;
 
 pub fn configure(cfg: &mut web::ServiceConfig) {
     cfg.service(
+        web::scope("/health")
+            .service(handlers::health::health_check),
+    )
+    .service(
         web::scope("/users")
             .service(handlers::users::signup)
             .service(handlers::users::signin),

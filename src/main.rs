@@ -17,6 +17,12 @@ async fn main() -> io::Result<()> {
 
     let pool = db::establish_connection_pool(&cfg.database_url);
 
+    {
+        let mut conn = pool.get().expect("Failed to get DB connection for migrations");
+        db::run_migrations(&mut conn).expect("Failed to run migrations");
+        println!("Migrations applied successfully");
+    }
+
     let pool_data = web::Data::new(pool);
 
     println!("Starting server on http://{}", cfg.server_addr);
